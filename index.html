@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Happy Birthday! A Little Letter For You 🎂</title>
+<meta content="website" property="og:type"/>
+<meta content="epost.cards" property="og:site_name"/>
+<meta content="Happy Birthday! A Little Letter For You 🎂" property="og:title"/>
+<meta content="Birthday wishes, sweet memories, and heartfelt words just for you ✨" property="og:description"/>
+<meta content="summary" name="twitter:card"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+Myanmar:wght@400;600;700&amp;family=Padauk:wght@400;700&amp;family=Tinos:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --bg-base: #f6ebf1;
+      --bg-surface: #f8eff4;
+      --pink-500: #ec4899;
+      --pink-600: #db2777;
+      --ink: #382530;
+      --muted: #846676;
+      --paper: #fcf6f9;
+      --line: #ebd8e3;
+      --neu-out: 10px 10px 22px rgba(204, 172, 190, 0.58), -10px -10px 22px rgba(255, 255, 255, 0.94);
+      --neu-out-sm: 6px 6px 13px rgba(204, 172, 190, 0.52), -6px -6px 13px rgba(255, 255, 255, 0.94);
+      --neu-in: inset 4px 4px 9px rgba(204, 172, 190, 0.5), inset -4px -4px 9px rgba(255, 255, 255, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', 'Thit Sar Shwe Si', 'Thisar Shwe Si', 'Thitsar Shwe Si', 'ThitSarShweSi', 'Noto Serif Myanmar', 'Padauk', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg-base);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: hidden;
+      position: relative;
+      padding: 18px 16px 48px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      z-index: 2;
+      margin: 6px auto 22px;
+      width: 100%;
+      max-width: 540px;
+    }
+    .header-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .header-title {
+      font-family: 'Times New Roman', 'Tinos', 'Thit Sar Shwe Si', 'Thisar Shwe Si', 'Thitsar Shwe Si', 'ThitSarShweSi', 'Noto Serif Myanmar', 'Padauk', Times, serif;
+      font-size: clamp(24px, 4.8vw, 35px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      padding: 2px 8px;
+      display: inline-block;
+    }
+    .header-sub {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      padding: 2px 8px;
+      display: inline-block;
+    }
+
+    /* Stage */
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      margin: 8px auto 0;
+    }
+
+    .hearts-layer {
+      position: absolute;
+      inset: -40px -20px;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 12;
+    }
+    .floating-heart {
+      position: absolute;
+      color: var(--pink-500);
+      opacity: 0;
+      font-size: 16px;
+      user-select: none;
+      animation: floatUp 3.2s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% {
+        opacity: 0;
+        transform: translateY(15px) scale(0.5) rotate(-10deg);
+      }
+      20% {
+        opacity: 0.9;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-130px) scale(1.15) rotate(14deg);
+      }
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(340px, 88vw);
+      height: 230px;
+      cursor: pointer;
+      perspective: 1000px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-top: 64px;
+    }
+    .envelope-wrapper:hover {
+      transform: translateY(-3px);
+    }
+    .envelope-wrapper.opened:hover {
+      transform: translateY(-1px);
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #f7d8e8, #f3c4dc);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: var(--neu-out);
+      z-index: 1;
+    }
+
+    .env-flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 125px;
+      background: linear-gradient(180deg, #fce1ef 0%, #f5c6df 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
+      z-index: 6;
+      filter: drop-shadow(0 5px 8px rgba(185, 130, 160, 0.25));
+    }
+    .envelope-wrapper.opened .env-flap-top {
+      transform: rotateX(175deg);
+      z-index: 0;
+    }
+
+    .letter-card {
+      position: absolute;
+      left: 6%;
+      width: 88%;
+      height: 204px;
+      bottom: 14px;
+      background: var(--paper);
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(175, 130, 155, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      z-index: 2;
+      padding: 18px 20px 14px;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        var(--line) 27px,
+        var(--line) 28px
+      );
+      background-position: 0 36px;
+    }
+    .envelope-wrapper.opened .letter-card {
+      transform: translateY(-118px);
+      z-index: 4;
+      box-shadow: var(--neu-out);
+    }
+    .envelope-wrapper.opened .letter-card:hover {
+      transform: translateY(-126px);
+    }
+
+    .letter-card-brand {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      color: #b78aa3;
+      text-align: right;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .letter-preview-text {
+      font-family: 'Caveat', 'Thit Sar Shwe Si', 'Thisar Shwe Si', 'Thitsar Shwe Si', 'ThitSarShweSi', 'Noto Serif Myanmar', 'Padauk', cursive, sans-serif;
+      font-size: 23px;
+      line-height: 28px;
+      color: var(--ink);
+      white-space: pre-line;
+      flex: 1;
+      overflow: hidden;
+      padding: 0 4px;
+    }
+
+    .letter-tap-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pink-600);
+      background: var(--bg-surface);
+      padding: 5px 12px;
+      border-radius: 999px;
+      align-self: center;
+      margin-top: 6px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.4s ease 0.7s, transform 0.4s ease 0.7s;
+      box-shadow: var(--neu-out-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .envelope-wrapper.opened .letter-tap-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .env-front-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #fbe4f0 0%, #f7d0e4 100%);
+      clip-path: polygon(0 0, 52% 55%, 0 100%);
+      border-radius: 22px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .env-front-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #fbe4f0 0%, #f7d0e4 100%);
+      clip-path: polygon(100% 0, 48% 55%, 100% 100%);
+      border-radius: 22px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .env-front-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #fce7f3 0%, #f5c5de 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 -2px 5px rgba(185, 130, 160, 0.16));
+    }
+
+    .env-seal {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f784bf, #dc2e80);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 6px 6px 14px rgba(185, 95, 140, 0.45), -4px -4px 10px rgba(255, 255, 255, 0.7);
+      z-index: 7;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      animation: sealPulse 2s infinite ease-in-out;
+    }
+    @keyframes sealPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.07); }
+    }
+    .envelope-wrapper.opened .env-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    .open-hint {
+      position: absolute;
+      bottom: -52px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-surface);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--pink-600);
+      white-space: nowrap;
+      box-shadow: var(--neu-out-sm);
+      transition: opacity 0.3s ease;
+      z-index: 8;
+    }
+    .envelope-wrapper.opened .open-hint {
+      opacity: 0.88;
+    }
+
+    /* Polaroids */
+    .polaroid {
+      position: absolute;
+      width: 126px;
+      background: var(--bg-surface);
+      padding: 8px 8px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: var(--neu-out);
+      z-index: 8;
+      opacity: 0;
+      pointer-events: none;
+      cursor: pointer;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, box-shadow 0.25s ease;
+    }
+    .polaroid-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .polaroid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .polaroid-caption {
+      font-family: 'Caveat', 'Thit Sar Shwe Si', 'Thisar Shwe Si', 'Thitsar Shwe Si', 'ThitSarShweSi', 'Noto Serif Myanmar', 'Padauk', cursive, sans-serif;
+      font-size: 17px;
+      color: var(--ink);
+      text-align: center;
+      margin-top: 6px;
+      line-height: 1.15;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 1px 4px;
+    }
+    .polaroid-left {
+      left: -18px;
+      bottom: -24px;
+      transform: translate(40px, -40px) scale(0.45) rotate(0deg);
+    }
+    .polaroid-right {
+      right: -18px;
+      bottom: -24px;
+      transform: translate(-40px, -40px) scale(0.45) rotate(0deg);
+    }
+    .envelope-wrapper.opened .polaroid {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .envelope-wrapper.opened .polaroid-left {
+      transform: translate(0, 0) scale(1) rotate(-7deg);
+      transition-delay: 0.2s;
+    }
+    .envelope-wrapper.opened .polaroid-right {
+      transform: translate(0, 0) scale(1) rotate(7deg);
+      transition-delay: 0.28s;
+    }
+    .envelope-wrapper.opened .polaroid-left:hover {
+      transform: translateY(-6px) scale(1.06) rotate(-4deg);
+      z-index: 15;
+    }
+    .envelope-wrapper.opened .polaroid-right:hover {
+      transform: translateY(-6px) scale(1.06) rotate(4deg);
+      z-index: 15;
+    }
+
+    /* Music Pill */
+    .music-pill {
+      position: absolute;
+      right: -12px;
+      bottom: 122px;
+      background: var(--bg-surface);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 999px;
+      padding: 6px 12px 6px 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--neu-out-sm);
+      z-index: 11;
+      opacity: 0;
+      transform: translateY(15px) scale(0.8);
+      pointer-events: none;
+      cursor: pointer;
+      transition: opacity 0.4s ease 0.3s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+    }
+    .envelope-wrapper.opened .music-pill {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .music-pill:active {
+      box-shadow: var(--neu-in);
+    }
+    .music-play-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f776b8, #d8297b);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 6px rgba(185, 95, 140, 0.45);
+    }
+    .waveform {
+      display: flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 20px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      box-shadow: var(--neu-in);
+    }
+    .wave-bar {
+      width: 3px;
+      height: 5px;
+      border-radius: 3px;
+      background: #f472b6;
+      transition: height 0.2s ease;
+    }
+    .music-pill.playing .wave-bar {
+      animation: waveBounce 0.9s infinite ease-in-out;
+    }
+    .music-pill.playing .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .music-pill.playing .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .music-pill.playing .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .music-pill.playing .wave-bar:nth-child(5) { animation-delay: 0.2s; }
+    .music-pill.playing .wave-bar:nth-child(6) { animation-delay: 0.35s; }
+    @keyframes waveBounce {
+      0%, 100% { height: 5px; background: #f472b6; }
+      50% { height: 15px; background: #db2777; }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(246, 235, 241, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .modal-backdrop.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    /* Full-Page Scrollable Letter Overlay */
+    #letterModal {
+      align-items: flex-start;
+      overflow-y: auto;
+      padding: 36px 16px 64px;
+    }
+
+    .full-letter-sheet {
+      width: 100%;
+      max-width: 620px;
+      background: var(--paper);
+      border-radius: 26px;
+      box-shadow: var(--neu-out);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      margin: 0 auto;
+      animation: letterSlideOut 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes letterSlideOut {
+      from {
+        opacity: 0;
+        transform: translateY(44px) scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .full-letter-header {
+      padding: 18px 24px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .full-letter-header-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--pink-600);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: var(--bg-surface);
+      color: var(--pink-600);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--neu-out-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .close-btn:active {
+      box-shadow: var(--neu-in);
+    }
+
+    .full-letter-body {
+      padding: 28px 30px 38px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        var(--line) 31px,
+        var(--line) 32px
+      );
+      background-position: 0 26px;
+      line-height: 32px;
+    }
+    .full-letter-date {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: right;
+      margin-bottom: 10px;
+      font-weight: 500;
+      padding: 0 6px;
+    }
+    .full-letter-salutation {
+      font-family: 'Caveat', 'Thit Sar Shwe Si', 'Thisar Shwe Si', 'Thitsar Shwe Si', 'ThitSarShweSi', 'Noto Serif Myanmar', 'Padauk', cursive, sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--pink-600);
+      margin-bottom: 16px;
+      padding: 0 6px;
+    }
+    .full-letter-content {
+      font-size: 15.5px;
+      line-height: 32px;
+      color: var(--ink);
+      white-space: pre-line;
+      padding: 0 6px;
+    }
+    .full-letter-signature {
+      margin-top: 26px;
+      text-align: right;
+      font-family: 'Caveat', 'Thit Sar Shwe Si', 'Thisar Shwe Si', 'Thitsar Shwe Si', 'ThitSarShweSi', 'Noto Serif Myanmar', 'Padauk', cursive, sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--pink-600);
+      padding: 0 6px;
+    }
+
+    /* Photo Lightbox Modal */
+    .lightbox-card {
+      background: var(--bg-surface);
+      padding: 14px 14px 20px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      max-width: 440px;
+      width: 100%;
+      box-shadow: var(--neu-out);
+      position: relative;
+      animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.88); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .lightbox-img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+    }
+    .lightbox-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding: 0 4px;
+      gap: 10px;
+    }
+    .lightbox-caption {
+      font-family: 'Caveat', 'Thit Sar Shwe Si', 'Thisar Shwe Si', 'Thitsar Shwe Si', 'ThitSarShweSi', 'Noto Serif Myanmar', 'Padauk', cursive, sans-serif;
+      font-size: 25px;
+      color: var(--ink);
+      flex: 1;
+      text-align: center;
+    }
+    .nav-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: var(--bg-surface);
+      color: var(--pink-600);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--neu-out-sm);
+    }
+    .nav-arrow:active {
+      box-shadow: var(--neu-in);
+    }
+
+    @media (max-width: 440px) {
+      .polaroid {
+        width: 108px;
+      }
+      .polaroid-left { left: -6px; }
+      .polaroid-right { right: -6px; }
+      .music-pill { right: -4px; bottom: 112px; }
+      .full-letter-body { padding: 22px 20px 30px; }
+    }
+</style>
+</head>
+<body>
+<section class="header">
+  <div class="header-eyebrow">A LITTLE PAGE MADE WITH A LOT OF HEART</div>
+  <h1 class="header-title">Happy Birthday! A Little Letter For You 🎂</h1>
+  <p class="header-sub">Birthday wishes, sweet memories, and heartfelt words just for you</p>
+</section>
+
+<main class="stage">
+  <div aria-label="Toggle gift envelope" class="envelope-wrapper" id="envelope" role="button" tabindex="0">
+    <div class="hearts-layer" id="heartsLayer"></div>
+    <div class="env-back"></div>
+    <div class="env-flap-top"></div>
+
+    <div aria-label="Read full letter" class="letter-card" id="letterCard" role="button" tabindex="0">
+      <div class="letter-card-brand">HAPPY BIRTHDAY • FOR YOU</div>
+      <div class="letter-preview-text" id="previewTyped"></div>
+      <div class="letter-tap-hint">Tap the letter to read more ✨</div>
+    </div>
+
+    <div class="env-front-left"></div>
+    <div class="env-front-right"></div>
+    <div class="env-front-bottom"></div>
+    <div class="env-seal">♥</div>
+    <div class="open-hint" id="openHint">Tap the envelope to open 💌</div>
+
+    <div aria-label="View first photo" class="polaroid polaroid-left" id="photoCard1" role="button" tabindex="0">
+      <div class="polaroid-img-wrap">
+        <img alt="Memory photo 1" id="photoImg1" src="https://i.ibb.co/hRxmMbMN/photo-2026-12-14-10-54-21.jpg"/>
+      </div>
+      <div class="polaroid-caption" id="photoCap1">Make a wish ✨</div>
+    </div>
+
+    <div aria-label="View second photo" class="polaroid polaroid-right" id="photoCard2" role="button" tabindex="0">
+      <div class="polaroid-img-wrap">
+        <img alt="Memory photo 2" id="photoImg2" src="https://i.ibb.co/0Vy904yJ/photo-2026-12-14-10-54-19.jpg"/>
+      </div>
+      <div class="polaroid-caption" id="photoCap2">A day to keep 🌸</div>
+    </div>
+
+    <div aria-label="Toggle music" class="music-pill" id="musicPill" role="button" tabindex="0">
+      <div class="music-play-circle" id="musicIcon">▶</div>
+      <div aria-hidden="true" class="waveform">
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Full-Page Scrollable Letter Modal -->
+<div class="modal-backdrop" id="letterModal">
+  <div aria-labelledby="fullSalutation" aria-modal="true" class="full-letter-sheet" role="dialog">
+    <div class="full-letter-header">
+      <div class="full-letter-header-title">A Letter From The Heart</div>
+      <button aria-label="Close letter" class="close-btn" id="closeLetterBtn" type="button">×</button>
+    </div>
+    <div class="full-letter-body">
+      <div class="full-letter-date">Happy Birthday • Celebrate Today</div>
+      <div class="full-letter-salutation" id="fullSalutation">Happy birthday, my love! 🎂🎂 </div>
+      <div class="full-letter-content">Starting from your 21st birthday and for many years to come, may your days be filled with nothing but happiness. I hope all your wishes and dreams come true without a single flaw, and that you always remain a thoughtful, caring daughter to your parents.
+
+Thank you so much for being right by my side since the very day we met and for getting through everything together with me. I’m still working hard for us, so please keep waiting for me, okay? I love you so much, my sweet girl. Let’s walk through everything together until the very end. </div>
+      <div class="full-letter-signature">I adore you endlessly—have the happiest birthday, my love.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Photo Lightbox Modal -->
+<div class="modal-backdrop" id="photoModal">
+  <div aria-modal="true" class="lightbox-card" role="dialog">
+    <button aria-label="Close photo" class="close-btn" id="closePhotoBtn" style="position:absolute;top:22px;right:22px;z-index:2;" type="button">×</button>
+    <img alt="Enlarged memory photo" class="lightbox-img" id="lightboxImg" src=""/>
+    <div class="lightbox-footer">
+      <button aria-label="Previous photo" class="nav-arrow" id="prevPhotoBtn" type="button">‹</button>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <button aria-label="Next photo" class="nav-arrow" id="nextPhotoBtn" type="button">›</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const PREVIEW_TEXT = 'Happy birthday!\nI hope today feels as\nlovely as you are. ✨';
+  const AUDIO_URL = 'https://www.image2url.com/r2/default/audio/1796562697110-0ca429ea-c567-4569-9234-51690f483213.mp3';
+
+  const envelopeEl = document.getElementById('envelope');
+  const letterCardEl = document.getElementById('letterCard');
+  const previewTypedEl = document.getElementById('previewTyped');
+  const heartsLayerEl = document.getElementById('heartsLayer');
+  const musicPillEl = document.getElementById('musicPill');
+  const musicIconEl = document.getElementById('musicIcon');
+  const openHintEl = document.getElementById('openHint');
+  const letterModalEl = document.getElementById('letterModal');
+  const photoModalEl = document.getElementById('photoModal');
+
+  const photos = [
+    {
+      src: document.getElementById('photoImg1').src,
+      caption: document.getElementById('photoCap1').textContent
+    },
+    {
+      src: document.getElementById('photoImg2').src,
+      caption: document.getElementById('photoCap2').textContent
+    }
+  ];
+
+  const audioEl = new Audio(AUDIO_URL);
+  audioEl.loop = true;
+
+  let isOpened = false;
+  let isPlaying = false;
+  let currentPhotoIdx = 0;
+  let typeTimer = null;
+
+  function startMusic() {
+    if (isPlaying) return;
+    isPlaying = true;
+    musicPillEl.classList.add('playing');
+    musicIconEl.textContent = '⏸';
+    audioEl.play().catch(() => {});
+  }
+
+  function stopMusic() {
+    isPlaying = false;
+    musicPillEl.classList.remove('playing');
+    musicIconEl.textContent = '▶';
+    audioEl.pause();
+  }
+
+  musicPillEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isPlaying) stopMusic();
+    else startMusic();
+  });
+
+  function spawnHearts(count = 10) {
+    const symbols = ['♥', '♡', '✨', '🌸'];
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        if (!isOpened) return;
+        const el = document.createElement('span');
+        el.className = 'floating-heart';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = (12 + Math.random() * 76) + '%';
+        el.style.top = (18 + Math.random() * 40) + '%';
+        el.style.fontSize = (13 + Math.random() * 10) + 'px';
+        heartsLayerEl.appendChild(el);
+        setTimeout(() => el.remove(), 3300);
+      }, i * 160);
+    }
+  }
+
+  function startTypewriter() {
+    clearTimeout(typeTimer);
+    previewTypedEl.textContent = '';
+    let idx = 0;
+    function step() {
+      if (!isOpened) return;
+      if (idx <= PREVIEW_TEXT.length) {
+        previewTypedEl.textContent = PREVIEW_TEXT.slice(0, idx);
+        idx++;
+        typeTimer = setTimeout(step, 38);
+      }
+    }
+    typeTimer = setTimeout(step, 420);
+  }
+
+  function openEnvelope() {
+    if (isOpened) return;
+    isOpened = true;
+    envelopeEl.classList.add('opened');
+    openHintEl.textContent = 'Tap envelope again to close 💌';
+    spawnHearts(12);
+    startTypewriter();
+    startMusic();
+  }
+
+  function closeEnvelope() {
+    if (!isOpened) return;
+    isOpened = false;
+    clearTimeout(typeTimer);
+    envelopeEl.classList.remove('opened');
+    openHintEl.textContent = 'Tap the envelope to open 💌';
+    stopMusic();
+    setTimeout(() => {
+      if (!isOpened) previewTypedEl.textContent = '';
+    }, 450);
+  }
+
+  function toggleEnvelope() {
+    if (isOpened) closeEnvelope();
+    else openEnvelope();
+  }
+
+  envelopeEl.addEventListener('click', toggleEnvelope);
+  envelopeEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleEnvelope();
+    }
+  });
+
+  letterCardEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!isOpened) {
+      openEnvelope();
+      return;
+    }
+    letterModalEl.scrollTop = 0;
+    letterModalEl.classList.add('active');
+  });
+
+  document.getElementById('closeLetterBtn').addEventListener('click', () => {
+    letterModalEl.classList.remove('active');
+  });
+  letterModalEl.addEventListener('click', (e) => {
+    if (e.target === letterModalEl) letterModalEl.classList.remove('active');
+  });
+
+  function renderLightbox() {
+    const item = photos[currentPhotoIdx];
+    document.getElementById('lightboxImg').src = item.src;
+    document.getElementById('lightboxCaption').textContent = item.caption;
+  }
+
+  function openPhotoModal(index) {
+    if (!isOpened) return;
+    currentPhotoIdx = index;
+    renderLightbox();
+    photoModalEl.classList.add('active');
+  }
+
+  document.getElementById('photoCard1').addEventListener('click', (e) => {
+    e.stopPropagation();
+    openPhotoModal(0);
+  });
+  document.getElementById('photoCard2').addEventListener('click', (e) => {
+    e.stopPropagation();
+    openPhotoModal(1);
+  });
+
+  document.getElementById('prevPhotoBtn').addEventListener('click', () => {
+    currentPhotoIdx = (currentPhotoIdx + 1) % photos.length;
+    renderLightbox();
+  });
+  document.getElementById('nextPhotoBtn').addEventListener('click', () => {
+    currentPhotoIdx = (currentPhotoIdx + 1) % photos.length;
+    renderLightbox();
+  });
+  document.getElementById('closePhotoBtn').addEventListener('click', () => {
+    photoModalEl.classList.remove('active');
+  });
+  photoModalEl.addEventListener('click', (e) => {
+    if (e.target === photoModalEl) photoModalEl.classList.remove('active');
+  });
+</script>
+</body>
+</html>
